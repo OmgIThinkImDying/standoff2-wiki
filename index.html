@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standoff 2 Wiki — оружие, гайды, скины</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0f1a 0%, #0a1a2a 100%);
+            color: #e0e0e0;
+        }
+        
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ff6600;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 span {
+            color: #ff6600;
+        }
+        
+        .header p {
+            opacity: 0.8;
+        }
+        
+        /* Навигация */
+        .nav {
+            background: #0f1a24;
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .nav a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .nav a:hover {
+            background: #ff6600;
+            color: white;
+        }
+        
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* Поиск */
+        .search-box {
+            margin-bottom: 30px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            background: #1a2a35;
+            border: 1px solid #2a3a45;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        /* Секции */
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6600;
+            padding-left: 15px;
+        }
+        
+        /* Сетка оружия */
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .weapon-card {
+            background: #1a2a35;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #2a3a45;
+        }
+        
+        .weapon-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6600;
+        }
+        
+        .weapon-header {
+            background: #0f1f2a;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ff6600;
+        }
+        
+        .weapon-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffaa66;
+        }
+        
+        .weapon-stats {
+            padding: 15px;
+            font-size: 13px;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        
+        .stat-label {
+            color: #aaa;
+        }
+        
+        .stat-value {
+            color: #ffaa66;
+        }
+        
+        /* Гайды */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .guide-card {
+            background: #1a2a35;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 3px solid #ff6600;
+        }
+        
+        .guide-card h3 {
+            color: #ffaa66;
+            margin-bottom: 10px;
+        }
+        
+        /* Скины */
+        .skin-rarity {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .rarity-blue { background: #2a6f8f; }
+        .rarity-purple { background: #8f5faf; }
+        .rarity-pink { background: #ff66aa; }
+        .rarity-red { background: #ff4444; }
+        .rarity-gold { background: #ffaa33; color: #1a1a2a; }
+        
+        /* Советы */
+        .tips-list {
+            background: #0f1f2a;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        
+        .tip-item {
+            padding: 12px;
+            border-bottom: 1px solid #2a3a45;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .tip-icon {
+            font-size: 24px;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #1a2a35;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 25px;
+            border-top: 3px solid #ff6600;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff6600;
+        }
+        
+        /* Футер */
+        .footer {
+            background: #0f1a24;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 13px;
+            border-top: 1px solid #2a3a45;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .weapons-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔫 <span>Standoff 2 Wiki</span></h1>
+        <p>Полная энциклопедия оружия, скинов и геймплея</p>
+    </div>
+    
+    <div class="nav">
+        <a href="#weapons">🔫 Оружие</a>
+        <a href="#skins">✨ Скины</a>
+        <a href="#guides">📖 Как играть</a>
+        <a href="#tips">💡 Советы</a>
+        <a href="#maps">🗺️ Карты</a>
+    </div>
+    
+    <div class="container">
+        <!-- Поиск -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск оружия, скинов, советов..." onkeyup="searchAll()">
+        </div>
+        
+        <!-- Оружие -->
+        <div id="weapons" class="section">
+            <h2>🔫 Оружие</h2>
+            <div class="weapons-grid" id="weaponsGrid"></div>
+        </div>
+        
+        <!-- Скины -->
+        <div id="skins" class="section">
+            <h2>✨ Популярные скины</h2>
+            <div class="weapons-grid" id="skinsGrid"></div>
+        </div>
+        
+        <!-- Как играть -->
+        <div id="guides" class="section">
+            <h2>📖 Как играть (гайды)</h2>
+            <div class="guides-grid" id="guidesGrid"></div>
+        </div>
+        
+        <!-- Советы -->
+        <div id="tips" class="section">
+            <h2>💡 Советы для новичков</h2>
+            <div class="tips-list" id="tipsList"></div>
+        </div>
+        
+        <!-- Карты -->
+        <div id="maps" class="section">
+            <h2>🗺️ Карты</h2>
+            <div class="guides-grid" id="mapsGrid"></div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>📚 Standoff 2 Wiki — неофициальная энциклопедия</p>
+        <p>🎮 Все права на игру принадлежат AXLEBOLT</p>
+        <p>⚡ Информация обновляется сообществом</p>
+    </div>
+
+    <script>
+        // БАЗА ДАННЫХ ОРУЖИЯ
+        const weapons = [
+            { name: "AKR-12", damage: "34", fireRate: "88", accuracy: "72", price: "$2700", desc: "Основное оружие террористов. Хороший баланс урона и точности." },
+            { name: "M4A1", damage: "32", fireRate: "90", accuracy: "85", price: "$3100", desc: "Основное оружие спецназа. Высокая точность, малая отдача." },
+            { name: "AWM", damage: "100", fireRate: "40", accuracy: "95", price: "$4750", desc: "Снайперская винтовка. Убивает с одного выстрела в тело." },
+            { name: "FAMAS", damage: "30", fireRate: "92", accuracy: "70", price: "$2250", desc: "Бюджетная винтовка. Хороша для эконом-раундов." },
+            { name: "Deagle", damage: "54", fireRate: "45", accuracy: "65", price: "$700", desc: "Мощный пистолет. Убивает с 1 выстрела в голову." },
+            { name: "MP5", damage: "27", fireRate: "85", accuracy: "78", price: "$1500", desc: "Пистолет-пулемёт. Низкая отдача, хорош на ближней дистанции." },
+            { name: "P90", damage: "28", fireRate: "95", accuracy: "65", price: "$2350", desc: "Большая обойма (50 патронов). Отлично для зачистки." },
+            { name: "KSG", damage: "85", fireRate: "55", accuracy: "60", price: "$2000", desc: "Помповый дробовик. Убивает с 1 выстрела вблизи." }
+        ];
+        
+        // СКИНЫ
+        const skins = [
+            { name: "AKR-12 | Ледяной дракон", rarity: "red", desc: "Один из самых дорогих скинов. Красная редкость." },
+            { name: "M4A1 | Гидра", rarity: "pink", desc: "Скин с эффектом анимации." },
+            { name: "AWM | Ночь", rarity: "purple", desc: "Стильный чёрный скин." },
+            { name: "Deagle | Золотой", rarity: "gold", desc: "Золотой скин, выпадает в особых кейсах." },
+            { name: "FAMAS | Тигр", rarity: "blue", desc: "Недорогой скин с рисунком." }
+        ];
+        
+        // ГАЙДЫ
+        const guides = [
+            { title: "Как покупать оружие в начале раунда", text: "В первом раунде покупай броню + пистолет. На втором — штурмовую винтовку." },
+            { title: "Экономика в Standoff 2", text: "Если проиграл 2 раунда подряд — экономь, не покупай дорогое оружие." },
+            { title: "Как стрелять из AWM", text: "Двигайся медленно, целься в тело — убивает с одного выстрела." },
+            { title: "Тактика на карте Руины", text: "На Руинах контролируй центр карты, там главная перестрелка." }
+        ];
+        
+        // СОВЕТЫ
+        const tips = [
+            { icon: "🎧", text: "Используй наушники — звук шагов помогает определить врага" },
+            { icon: "⚡", text: "Настраивай чувствительность прицела в настройках под себя" },
+            { icon: "💣", text: "Не бегай с гранатой в руке — тебя легко убить" },
+            { icon: "👥", text: "Играй в команде, сообщай о врагах через голосовой чат" },
+            { icon: "📊", text: "Смотри демки (повторы) своих матчей, чтобы понять ошибки" },
+            { icon: "🔫", text: "Учись стрелять очередями по 2-3 патрона — так точнее" }
+        ];
+        
+        // КАРТЫ
+        const maps = [
+            { name: "🏛️ Руины", desc: "Классическая карта с открытой центральной зоной и проходами по бокам." },
+            { name: "🏭 Завод", desc: "Закрытая карта с множеством укрытий. Хороша для ближнего боя." },
+            { name: "🌉 Мост", desc: "Длинные коридоры — отлично для снайперов." },
+            { name: "🏠 Деревня", desc: "Карта с домиками, много углов для засад." }
+        ];
+        
+        function displayWeapons() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = weapons.filter(w => 
+                w.name.toLowerCase().includes(searchTerm) ||
+                w.desc.toLowerCase().includes(searchTerm)
+            );
+            
+            const grid = document.getElementById('weaponsGrid');
+            grid.innerHTML = filtered.map(w => `
+                <div class="weapon-card" onclick="openWeaponModal('${w.name}')">
+                    <div class="weapon-header">
+                        <div class="weapon-name">🔫 ${w.name}</div>
+                    </div>
+                    <div class="weapon-stats">
+                        <div class="stat"><span class="stat-label">💥 Урон:</span><span class="stat-value">${w.damage}</span></div>
+                        <div class="stat"><span class="stat-label">⚡ Скорострельность:</span><span class="stat-value">${w.fireRate}</span></div>
+                        <div class="stat"><span class="stat-label">🎯 Точность:</span><span class="stat-value">${w.accuracy}</span></div>
+                        <div class="stat"><span class="stat-label">💰 Цена:</span><span class="stat-value">${w.price}</span></div>
+                        <div style="margin-top: 10px; font-size: 12px; color: #aaa;">${w.desc.substring(0, 80)}...</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function displaySkins() {
+            const grid = document.getElementById('skinsGrid');
+            const rarityClass = { blue: 'rarity-blue', purple: 'rarity-purple', pink: 'rarity-pink', red: 'rarity-red', gold: 'rarity-gold' };
+            grid.innerHTML = skins.map(s => `
+                <div class="weapon-card">
+                    <div class="weapon-header">
+                        <div class="weapon-name">✨ ${s.name}</div>
+                        <span class="skin-rarity ${rarityClass[s.rarity]}">${s.rarity.toUpperCase()}</span>
+                    </div>
+                    <div class="weapon-stats">
+                        <div style="font-size: 13px;">${s.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function displayGuides() {
+            const grid = document.getElementById('guidesGrid');
+            grid.innerHTML = guides.map(g => `
+                <div class="guide-card">
+                    <h3>📌 ${g.title}</h3>
+                    <p style="font-size: 14px; color: #ccc;">${g.text}</p>
+                </div>
+            `).join('');
+        }
+        
+        function displayTips() {
+            const container = document.getElementById('tipsList');
+            container.innerHTML = tips.map(t => `
+                <div class="tip-item">
+                    <div class="tip-icon">${t.icon}</div>
+                    <div style="flex:1">${t.text}</div>
+                </div>
+            `).join('');
+        }
+        
+        function displayMaps() {
+            const grid = document.getElementById('mapsGrid');
+            grid.innerHTML = maps.map(m => `
+                <div class="guide-card">
+                    <h3>${m.name}</h3>
+                    <p style="font-size: 14px; color: #ccc;">${m.desc}</p>
+                </div>
+            `).join('');
+        }
+        
+        function searchAll() {
+            displayWeapons();
+        }
+        
+        function openWeaponModal(weaponName) {
+            const weapon = weapons.find(w => w.name === weaponName);
+            if (!weapon) return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal(this)">&times;</span>
+                    <h2 style="color: #ffaa66;">🔫 ${weapon.name}</h2>
+                    <div class="stat"><span class="stat-label">💥 Урон:</span><span class="stat-value">${weapon.damage}</span></div>
+                    <div class="stat"><span class="stat-label">⚡ Скорострельность:</span><span class="stat-value">${weapon.fireRate}</span></div>
+                    <div class="stat"><span class="stat-label">🎯 Точность:</span><span class="stat-value">${weapon.accuracy}</span></div>
+                    <div class="stat"><span class="stat-label">💰 Цена:</span><span class="stat-value">${weapon.price}</span></div>
+                    <p style="margin-top: 15px;">${weapon.desc}</p>
+                    <p style="margin-top: 10px; font-size: 12px; color: #888;">💡 Совет: ${weapon.name} лучше всего использовать на ${weapon.name === 'AWM' ? 'дальних дистанциях' : 'средних и ближних'}</p>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.style.display = 'flex';
+            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+        }
+        
+        function closeModal(el) {
+            el.closest('.modal').remove();
+        }
+        
+        // Инициализация
+        displayWeapons();
+        displaySkins();
+        displayGuides();
+        displayTips();
+        displayMaps();
+    </script>
+</body>
+</html>
